@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JS Fundamentals - Taller Frontend</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/javascript.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #0d1117;
+      color: #c9d1d9;
+      line-height: 1.6;
+    }
+
+    /* ---- NAV LATERAL ---- */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 280px;
+      height: 100vh;
+      background: #161b22;
+      border-right: 1px solid #30363d;
+      overflow-y: auto;
+      padding: 20px 0;
+      z-index: 100;
+    }
+
+    .sidebar h2 {
+      color: #f0db4f;
+      font-size: 1.1rem;
+      padding: 0 20px 15px;
+      border-bottom: 1px solid #30363d;
+      margin-bottom: 10px;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #8b949e;
+      text-decoration: none;
+      padding: 8px 20px;
+      font-size: 0.9rem;
+      border-left: 3px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      color: #58a6ff;
+      background: #1c2129;
+      border-left-color: #58a6ff;
+    }
+
+    .sidebar a .num {
+      color: #f0db4f;
+      font-weight: 700;
+      margin-right: 6px;
+      font-size: 0.8rem;
+    }
+
+    /* ---- CONTENIDO PRINCIPAL ---- */
+    .main {
+      margin-left: 280px;
+      padding: 40px 50px 80px;
+      max-width: 960px;
+    }
+
+    .header {
+      text-align: center;
+      padding: 30px 0 40px;
+      border-bottom: 1px solid #30363d;
+      margin-bottom: 50px;
+    }
+
+    .header h1 {
+      color: #f0db4f;
+      font-size: 2.4rem;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      color: #8b949e;
+      font-size: 1.05rem;
+    }
+
+    /* ---- SECCIONES ---- */
+    .section {
+      margin-bottom: 60px;
+      scroll-margin-top: 20px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #30363d;
+    }
+
+    .section-title .badge {
+      background: #f0db4f;
+      color: #0d1117;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .section-title h2 {
+      color: #e6edf3;
+      font-size: 1.5rem;
+    }
+
+    .section-desc {
+      color: #8b949e;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    /* ---- SUBSECCIONES ---- */
+    .subsection {
+      margin: 25px 0;
+    }
+
+    .subsection h3 {
+      color: #58a6ff;
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      padding-left: 2px;
+    }
+
+    .subsection h4 {
+      color: #7ee787;
+      font-size: 1rem;
+      margin: 15px 0 8px;
+    }
+
+    .explanation {
+      color: #c9d1d9;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .explanation strong { color: #f0db4f; }
+
+    .explanation em { color: #d2a8ff; font-style: normal; }
+
+    /* ---- BLOQUES DE CODIGO ---- */
+    pre {
+      margin: 12px 0 20px;
+      border-radius: 8px;
+      border: 1px solid #30363d;
+      overflow-x: auto;
+    }
+
+    pre code {
+      font-family: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', 'Consolas', monospace;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    /* inline code */
+    p code, li code, .explanation code {
+      background: #1c2129;
+      color: #79c0ff;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+      font-size: 0.88em;
+    }
+
+    /* ---- CAJAS DE INFO ---- */
+    .tip {
+      background: #0d2818;
+      border: 1px solid #238636;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 15px 0;
+      font-size: 0.9rem;
+    }
+
+    .tip::before {
+      content: "Tip";
+      display: inline-block;
+      background: #238636;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+      margin-right: 6px;
+    }
+
+    .warning {
+      background: #2a1a00;
+      border: 1px solid #d29922;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 15px 0;
+      font-size: 0.9rem;
+    }
+
+    .warning::before {
+      content: "Importante";
+      display: inline-block;
+      background: #d29922;
+      color: #0d1117;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+      margin-right: 6px;
+    }
+
+    /* ---- TABLA RESUMEN ---- */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: #161b22;
+      color: #f0db4f;
+      text-align: left;
+      padding: 10px 14px;
+      border: 1px solid #30363d;
+    }
+
+    td {
+      padding: 10px 14px;
+      border: 1px solid #30363d;
+    }
+
+    tr:nth-child(even) { background: #161b22; }
+
+    /* ---- LISTA ---- */
+    ul, ol {
+      margin: 10px 0 10px 24px;
+      color: #c9d1d9;
+    }
+
+    li { margin: 4px 0; }
+
+    /* ---- SEPARADOR ---- */
+    hr {
+      border: none;
+      border-top: 1px solid #30363d;
+      margin: 40px 0;
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 900px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; padding: 20px; }
+    }
+
+    /* ---- SCROLLBAR ---- */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0d1117; }
+    ::-webkit-scrollbar-thumb { background: #30363d; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #484f58; }
+
+    /* ---- FILE TAG ---- */
+    .file-tag {
+      display: inline-block;
+      background: #1c2129;
+      color: #7ee787;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-family: monospace;
+      margin-bottom: 8px;
+      border: 1px solid #30363d;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ SIDEBAR ============ -->
+  <nav class="sidebar">
+    <h2>JS Fundamentals</h2>
+    <a href="#variables"><span class="num">01</span> Variables</a>
+    <a href="#funciones"><span class="num">02</span> Funciones</a>
+    <a href="#parametros-spread"><span class="num">03</span> Params, Rest & Spread</a>
+    <a href="#template-strings"><span class="num">04</span> Template Strings</a>
+    <a href="#arrays"><span class="num">05</span> Arrays</a>
+    <a href="#clases"><span class="num">06</span> Clases</a>
+    <a href="#modulos"><span class="num">07</span> Modulos</a>
+    <a href="#destructuring"><span class="num">08</span> Destructuring</a>
+    <a href="#promises"><span class="num">09</span> Promises</a>
+    <a href="#ajax-fetch"><span class="num">10</span> AJAX, Fetch & API REST</a>
+  </nav>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+
+    <div class="header">
+      <h1>JavaScript Fundamentals</h1>
+      <p>Material de apoyo &mdash; Taller de Desarrollo Frontend &rarr; Mobile</p>
+    </div>
+
+    <!-- ==================== 01 VARIABLES ==================== -->
+    <section class="section" id="variables">
+      <div class="section-title">
+        <span class="badge">01</span>
+        <h2>Variables: var, let, const</h2>
+      </div>
+      <p class="section-desc">En JavaScript hay 3 formas de declarar variables. Entender sus diferencias es clave para escribir codigo predecible.</p>
+      <span class="file-tag">01-variables.js</span>
+
+      <div class="subsection">
+        <h3>var (ES5 - la forma antigua)</h3>
+        <ul>
+          <li>Tiene scope de <strong>FUNCION</strong> (no de bloque)</li>
+          <li>Se puede re-declarar y re-asignar</li>
+          <li>Sufre <em>hoisting</em>: se eleva al tope de su scope, pero sin valor</li>
+        </ul>
+<pre><code class="language-javascript">console.log(nombre); // undefined  (no da error, pero tampoco tiene valor)
+var nombre = "Ana";
+console.log(nombre); // "Ana"
+
+// Problema clasico con var y bloques:
+if (true) {
+  var mensaje = "Hola desde el if";
+}
+console.log(mensaje); // "Hola desde el if"  &lt;-- se "escapo" del bloque</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>let (ES6+)</h3>
+        <ul>
+          <li>Tiene scope de <strong>BLOQUE</strong> <code>{ }</code></li>
+          <li>Se puede re-asignar, pero NO re-declarar en el mismo scope</li>
+          <li>No se puede usar antes de declararla (Temporal Dead Zone)</li>
+        </ul>
+<pre><code class="language-javascript">let edad = 25;
+edad = 26; // OK, se puede re-asignar
+
+if (true) {
+  let dentroDelIf = "solo vivo aqui";
+  console.log(dentroDelIf); // "solo vivo aqui"
+}
+// console.log(dentroDelIf); // ERROR: dentroDelIf is not defined</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>const (ES6+)</h3>
+        <ul>
+          <li>Tiene scope de <strong>BLOQUE</strong> <code>{ }</code></li>
+          <li>NO se puede re-asignar (es constante en la referencia)</li>
+          <li>DEBE inicializarse al declararla</li>
+        </ul>
+<pre><code class="language-javascript">const PI = 3.14159;
+// PI = 3; // ERROR: Assignment to constant variable
+
+// IMPORTANTE: const NO hace inmutable el contenido de objetos/arrays
+const usuario = { nombre: "Luis", edad: 30 };
+usuario.edad = 31;          // OK, modificamos una propiedad
+console.log(usuario.edad);  // 31
+// usuario = {};             // ERROR: no se puede re-asignar la referencia
+
+const colores = ["rojo", "verde"];
+colores.push("azul");        // OK, modificamos el contenido del array
+console.log(colores);        // ["rojo", "verde", "azul"]</code></pre>
+      </div>
+
+      <div class="tip">Usar <code>const</code> por defecto. Usar <code>let</code> cuando necesites re-asignar. NUNCA usar <code>var</code> en codigo moderno.</div>
+
+      <div class="subsection">
+        <h3>Ejemplo: loop con var vs let</h3>
+<pre><code class="language-javascript">// Con var (bug clasico):
+for (var i = 0; i &lt; 3; i++) {
+  setTimeout(() => console.log("var i:", i), 100);
+}
+// Imprime: 3, 3, 3  (todas referencian la misma variable)
+
+// Con let (comportamiento correcto):
+for (let j = 0; j &lt; 3; j++) {
+  setTimeout(() => console.log("let j:", j), 200);
+}
+// Imprime: 0, 1, 2  (cada iteracion tiene su propia variable)</code></pre>
+      </div>
+
+      <table>
+        <tr><th>Caracteristica</th><th>var</th><th>let</th><th>const</th></tr>
+        <tr><td>Scope</td><td>Funcion</td><td>Bloque</td><td>Bloque</td></tr>
+        <tr><td>Re-asignar</td><td>Si</td><td>Si</td><td>No</td></tr>
+        <tr><td>Re-declarar</td><td>Si</td><td>No</td><td>No</td></tr>
+        <tr><td>Hoisting</td><td>Si (undefined)</td><td>TDZ</td><td>TDZ</td></tr>
+      </table>
+    </section>
+
+    <hr>
+
+    <!-- ==================== 02 FUNCIONES ==================== -->
+    <section class="section" id="funciones">
+      <div class="section-title">
+        <span class="badge">02</span>
+        <h2>Funciones: Declaracion, Arrow y Hoisting</h2>
+      </div>
+      <span class="file-tag">02-funciones.js</span>
+
+      <div class="subsection">
+        <h3>Declaracion de funcion (function declaration)</h3>
+        <p class="explanation">Se declara con la palabra clave <code>function</code>. Tiene su propio <code>this</code>. Sufre <strong>hoisting</strong>: se puede llamar ANTES de declararla.</p>
+<pre><code class="language-javascript">saludar("Maria"); // Funciona gracias al hoisting
+
+function saludar(nombre) {
+  console.log(`Hola, ${nombre}!`);
+}
+
+saludar("Pedro"); // Tambien funciona</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>Expresion de funcion (function expression)</h3>
+        <p class="explanation">Se asigna a una variable. NO sufre hoisting.</p>
+<pre><code class="language-javascript">// despedir("Juan"); // ERROR: despedir is not a function
+
+const despedir = function (nombre) {
+  console.log(`Adios, ${nombre}!`);
+};
+
+despedir("Juan"); // OK</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>Arrow Functions (ES6+)</h3>
+        <p class="explanation">Sintaxis mas corta. Diferencias clave: <strong>NO</strong> tienen su propio <code>this</code>, <strong>NO</strong> tienen <code>arguments</code>, <strong>NO</strong> se pueden usar como constructores, <strong>NO</strong> sufren hoisting.</p>
+<pre><code class="language-javascript">// Sintaxis completa
+const sumar = (a, b) => {
+  return a + b;
+};
+
+// Retorno implicito (sin llaves, una sola expresion)
+const multiplicar = (a, b) => a * b;
+
+// Un solo parametro: parentesis opcionales
+const doble = n => n * 2;
+
+// Sin parametros: parentesis obligatorios
+const saludarMundo = () => "Hola Mundo";
+
+// Retornar un objeto literal (envolver en parentesis)
+const crearUsuario = (nombre, edad) => ({ nombre, edad });
+console.log(crearUsuario("Ana", 25)); // { nombre: "Ana", edad: 25 }</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>Hoisting en detalle</h3>
+<pre><code class="language-javascript">// function declaration -> se eleva COMPLETA (nombre + cuerpo)
+// var                  -> se eleva solo la declaracion (valor = undefined)
+// let / const          -> se elevan pero NO se inicializan (Temporal Dead Zone)
+// arrow / expression   -> dependen de si usan var, let o const
+
+console.log(typeof funcionElevada);    // "function"
+console.log(typeof funcionNoElevada);  // undefined
+
+function funcionElevada() {
+  return "Estoy disponible desde el inicio";
+}
+
+var funcionNoElevada = function () {
+  return "No estoy disponible antes de esta linea";
+};</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>"this" en arrow vs function</h3>
+        <p class="explanation">Concepto clave para <strong>React Native</strong>. Las arrow functions heredan el <code>this</code> del contexto padre.</p>
+<pre><code class="language-javascript">const equipo = {
+  nombre: "Los Devs",
+  miembros: ["Ana", "Luis", "Pedro"],
+
+  // Con function declaration: "this" dentro del callback NO es "equipo"
+  mostrarMiembrosFunction: function () {
+    this.miembros.forEach(function (miembro) {
+      // console.log(`${miembro} de ${this.nombre}`); // ERROR
+    });
+  },
+
+  // Con arrow function: "this" SI es "equipo" (hereda el contexto)
+  mostrarMiembrosArrow: function () {
+    this.miembros.forEach(miembro => {
+      console.log(`${miembro} pertenece a ${this.nombre}`); // OK
+    });
+  },
+};
+
+equipo.mostrarMiembrosArrow();</code></pre>
+      </div>
+
+      <div class="tip"><strong>Arrow functions:</strong> callbacks, metodos de array, funciones cortas. <strong>Function declaration:</strong> metodos de objeto, funciones que necesitan su propio <code>this</code>, funciones que se benefician del hoisting.</div>
+    </section>
+
+    <hr>
+
+    <!-- ==================== 03 PARAMS & SPREAD ==================== -->
+    <section class="section" id="parametros-spread">
+      <div class="section-title">
+        <span class="badge">03</span>
+        <h2>Parametros por defecto, Rest y Spread</h2>
+      </div>
+      <span class="file-tag">03-parametros-spread.js</span>
+
+      <div class="subsection">
+        <h3>Parametros por defecto (Default Parameters)</h3>
+        <p class="explanation">Permiten asignar un valor predeterminado si no se pasa argumento.</p>
+<pre><code class="language-javascript">function crearUsuario(nombre, rol = "estudiante", activo = true) {
+  return { nombre, rol, activo };
+}
+
+console.log(crearUsuario("Ana"));                    // { nombre: "Ana", rol: "estudiante", activo: true }
+console.log(crearUsuario("Luis", "admin"));           // { nombre: "Luis", rol: "admin", activo: true }
+console.log(crearUsuario("Pedro", "editor", false));  // { nombre: "Pedro", rol: "editor", activo: false }
+
+// Tambien con arrow functions
+const saludar = (nombre, saludo = "Hola") => `${saludo}, ${nombre}!`;
+console.log(saludar("Maria"));          // "Hola, Maria!"
+console.log(saludar("Maria", "Hey"));   // "Hey, Maria!"</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>Parametro Rest (...rest)</h3>
+        <p class="explanation">Agrupa los argumentos restantes en un <strong>ARRAY</strong>. Siempre debe ser el <strong>ultimo</strong> parametro.</p>
+<pre><code class="language-javascript">function registrarEquipo(lider, ...miembros) {
+  console.log(`Lider: ${lider}`);
+  console.log(`Miembros: ${miembros.join(", ")}`);
+  console.log(`Total del equipo: ${miembros.length + 1}`);
+}
+
+registrarEquipo("Ana", "Luis", "Pedro", "Maria");
+// Lider: Ana
+// Miembros: Luis, Pedro, Maria
+// Total del equipo: 4
+
+// Rest con arrow function
+const sumarTodos = (...numeros) => numeros.reduce((acc, n) => acc + n, 0);
+console.log(sumarTodos(1, 2, 3, 4, 5)); // 15</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>Operador Spread (...)</h3>
+        <p class="explanation">"Desparrama" los elementos de un iterable. Es lo <strong>opuesto</strong> a rest: rest agrupa, spread desparrama.</p>
+
+        <h4>Spread con Arrays</h4>
+<pre><code class="language-javascript">const frutas = ["manzana", "banana"];
+const verduras = ["lechuga", "tomate"];
+
+// Combinar arrays
+const alimentos = [...frutas, ...verduras];
+console.log(alimentos); // ["manzana", "banana", "lechuga", "tomate"]
+
+// Agregar elementos
+const masFrutas = ["naranja", ...frutas, "uva"];
+// ["naranja", "manzana", "banana", "uva"]
+
+// Copiar un array (copia superficial)
+const copiaFrutas = [...frutas];
+copiaFrutas.push("kiwi");
+console.log(frutas);      // ["manzana", "banana"]  (original intacto)
+
+// Pasar elementos como argumentos
+const numeros = [5, 2, 8, 1, 9];
+console.log(Math.max(...numeros)); // 9</code></pre>
+
+        <h4>Spread con Objetos</h4>
+<pre><code class="language-javascript">const datosBase = { nombre: "Ana", edad: 25 };
+const datosExtra = { email: "ana@mail.com", rol: "dev" };
+
+// Combinar objetos
+const usuarioCompleto = { ...datosBase, ...datosExtra };
+// { nombre: "Ana", edad: 25, email: "ana@mail.com", rol: "dev" }
+
+// Sobrescribir propiedades (el ultimo gana)
+const actualizado = { ...datosBase, edad: 26, ciudad: "Buenos Aires" };
+// { nombre: "Ana", edad: 26, ciudad: "Buenos Aires" }
+
+// Copiar un objeto
+const copia = { ...datosBase };
+copia.nombre = "Luis";
+console.log(datosBase.nombre); // "Ana" (original intacto)</code></pre>
+      </div>
+
+      <table>
+        <tr><th>Operador</th><th>Uso</th><th>Efecto</th></tr>
+        <tr><td><code>...args</code> (rest)</td><td>En parametros de funcion</td><td>Agrupa argumentos en array</td></tr>
+        <tr><td><code>...array</code> (spread)</td><td>En llamadas / literales</td><td>Desparrama elementos</td></tr>
+        <tr><td><code>x = valor</code> (default)</td><td>En parametros de funcion</td><td>Valor si es undefined</td></tr>
+      </table>
+    </section>
+
+    <hr>
+
+    <!-- ==================== 04 TEMPLATE STRINGS ==================== -->
+    <section class="section" id="template-strings">
+      <div class="section-title">
+        <span class="badge">04</span>
+        <h2>Template Strings (Template Literals)</h2>
+      </div>
+      <p class="section-desc">Usan backticks <code>` `</code> en vez de comillas. Permiten interpolacion, multilinea y expresiones embebidas.</p>
+      <span class="file-tag">04-template-strings.js</span>
+
+      <div class="subsection">
+        <h3>Concatenacion antigua vs Template Strings</h3>
+<pre><code class="language-javascript">const nombre = "Ana";
+const edad = 25;
+
+// Antes (concatenacion con +)
+const antiguo = "Hola, me llamo " + nombre + " y tengo " + edad + " anios.";
+
+// Ahora (template string con ${})
+const moderno = `Hola, me llamo ${nombre} y tengo ${edad} anios.`;</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>Expresiones dentro de ${}</h3>
+        <p class="explanation">No solo variables: cualquier expresion JavaScript valida.</p>
+<pre><code class="language-javascript">console.log(`2 + 2 = ${2 + 2}`);                              // "2 + 2 = 4"
+console.log(`Mayor de edad: ${edad >= 18 ? "Si" : "No"}`);    // "Mayor de edad: Si"
+console.log(`En 5 anios tendras ${edad + 5} anios`);           // "En 5 anios tendras 30 anios"
+console.log(`Mayusculas: ${nombre.toUpperCase()}`);            // "Mayusculas: ANA"
+
+// Llamar funciones
+const formatearPrecio = (precio) => `$${precio.toFixed(2)}`;
+console.log(`Total: ${formatearPrecio(19.9)}`); // "Total: $19.90"</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>Strings multilinea</h3>
+<pre><code class="language-javascript">// Antes
+const htmlAntiguo = "&lt;div&gt;\n  &lt;h1&gt;Hola&lt;/h1&gt;\n  &lt;p&gt;Mundo&lt;/p&gt;\n&lt;/div&gt;";
+
+// Ahora (respeta saltos de linea naturales)
+const htmlModerno = `
+&lt;div&gt;
+  &lt;h1&gt;Hola&lt;/h1&gt;
+  &lt;p&gt;Mundo&lt;/p&gt;
+&lt;/div&gt;
+`;</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>Ejemplo: generar HTML dinamico</h3>
+<pre><code class="language-javascript">const productos = [
+  { nombre: "Laptop", precio: 999.99 },
+  { nombre: "Mouse", precio: 29.99 },
+  { nombre: "Teclado", precio: 59.99 },
+];
+
+const listaHTML = `
+&lt;ul&gt;
+  ${productos.map(p => `&lt;li&gt;${p.nombre} - $${p.precio}&lt;/li&gt;`).join("\n  ")}
+&lt;/ul&gt;
+`;
+// &lt;ul&gt;
+//   &lt;li&gt;Laptop - $999.99&lt;/li&gt;
+//   &lt;li&gt;Mouse - $29.99&lt;/li&gt;
+//   &lt;li&gt;Teclado - $59.99&lt;/li&gt;
+// &lt;/ul&gt;</code></pre>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- ==================== 05 ARRAYS ==================== -->
+    <section class="section" id="arrays">
+      <div class="section-title">
+        <span class="badge">05</span>
+        <h2>Arrays: forEach, map, filter, find</h2>
+      </div>
+      <p class="section-desc">Estos metodos son <strong>FUNDAMENTALES</strong> en React / React Native. Todos reciben un callback y NO modifican el array original.</p>
+      <span class="file-tag">05-arrays.js</span>
+
+<pre><code class="language-javascript">// Datos de ejemplo para todos los ejemplos
+const estudiantes = [
+  { nombre: "Ana", edad: 22, nota: 9, activo: true },
+  { nombre: "Luis", edad: 19, nota: 6, activo: true },
+  { nombre: "Pedro", edad: 25, nota: 4, activo: false },
+  { nombre: "Maria", edad: 21, nota: 8, activo: true },
+  { nombre: "Carlos", edad: 23, nota: 7, activo: false },
+  { nombre: "Lucia", edad: 20, nota: 10, activo: true },
+];</code></pre>
+
+      <div class="subsection">
+        <h3>forEach - Iterar</h3>
+        <p class="explanation">Ejecuta una funcion por cada elemento. <strong>NO retorna nada</strong> (siempre retorna undefined). Se usa para efectos secundarios.</p>
+<pre><code class="language-javascript">estudiantes.forEach((estudiante, index) => {
+  console.log(`${index + 1}. ${estudiante.nombre} - Nota: ${estudiante.nota}`);
+});
+// 1. Ana - Nota: 9
+// 2. Luis - Nota: 6  ...etc</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>map - Transformar</h3>
+        <p class="explanation">Retorna un <strong>NUEVO ARRAY</strong> con la misma cantidad de elementos. Cada elemento es el resultado del callback. <strong>MUY usado en React</strong> para renderizar listas.</p>
+<pre><code class="language-javascript">// Obtener solo los nombres
+const nombres = estudiantes.map(e => e.nombre);
+// ["Ana", "Luis", "Pedro", "Maria", "Carlos", "Lucia"]
+
+// Crear objetos transformados
+const resumen = estudiantes.map(e => ({
+  nombre: e.nombre,
+  estado: e.nota >= 6 ? "Aprobado" : "Desaprobado",
+}));
+
+// Transformar valores
+const notasDobles = estudiantes.map(e => e.nota * 2);
+// [18, 12, 8, 16, 14, 20]</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>filter - Filtrar</h3>
+        <p class="explanation">Retorna un <strong>NUEVO ARRAY</strong> solo con los elementos que pasaron la condicion. Puede retornar menos elementos que el original.</p>
+<pre><code class="language-javascript">// Estudiantes aprobados (nota >= 6)
+const aprobados = estudiantes.filter(e => e.nota >= 6);
+// [Ana, Luis, Maria, Carlos, Lucia]
+
+// Estudiantes activos
+const activos = estudiantes.filter(e => e.activo);
+// [Ana, Luis, Maria, Lucia]
+
+// Combinar condiciones
+const activosAprobados = estudiantes.filter(e => e.activo && e.nota >= 6);
+// [Ana, Luis, Maria, Lucia]</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>find - Encontrar</h3>
+        <p class="explanation">Retorna el <strong>PRIMER</strong> elemento que cumple la condicion. Retorna <code>undefined</code> si ninguno cumple. Solo retorna UN elemento (no un array).</p>
+<pre><code class="language-javascript">const ana = estudiantes.find(e => e.nombre === "Ana");
+// { nombre: "Ana", edad: 22, nota: 9, activo: true }
+
+const primerDesaprobado = estudiantes.find(e => e.nota &lt; 6);
+console.log(primerDesaprobado?.nombre); // "Pedro"
+
+const inexistente = estudiantes.find(e => e.nombre === "Zoe");
+// undefined</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>Encadenar metodos (Chaining)</h3>
+        <p class="explanation">Como <code>map</code> y <code>filter</code> retornan arrays, se pueden encadenar.</p>
+<pre><code class="language-javascript">// Nombres de estudiantes activos con nota >= 8, en mayusculas
+const resultado = estudiantes
+  .filter(e => e.activo)              // solo activos
+  .filter(e => e.nota >= 8)           // solo nota >= 8
+  .map(e => e.nombre.toUpperCase());  // transformar a mayusculas
+
+console.log(resultado); // ["ANA", "MARIA", "LUCIA"]</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>Otros metodos utiles (bonus)</h3>
+<pre><code class="language-javascript">// some - Alguno cumple?
+estudiantes.some(e => e.nota &lt; 6);   // true
+
+// every - Todos cumplen?
+estudiantes.every(e => e.activo);    // false
+
+// reduce - Acumular a un solo valor
+const promedio = estudiantes.reduce((sum, e) => sum + e.nota, 0) / estudiantes.length;
+// 7.3
+
+// findIndex - Indice del primero que cumple
+estudiantes.findIndex(e => e.nombre === "Pedro"); // 2
+
+// includes (arrays simples)
+[1, 2, 3].includes(3); // true</code></pre>
+      </div>
+
+      <table>
+        <tr><th>Metodo</th><th>Retorna</th><th>Uso</th></tr>
+        <tr><td><code>forEach</code></td><td>undefined</td><td>Ejecutar algo por cada elemento</td></tr>
+        <tr><td><code>map</code></td><td>Array nuevo (misma longitud)</td><td>Transformar cada elemento</td></tr>
+        <tr><td><code>filter</code></td><td>Array nuevo (igual o menor)</td><td>Quedarse con los que cumplen</td></tr>
+        <tr><td><code>find</code></td><td>Un elemento o undefined</td><td>Encontrar el primero que cumple</td></tr>
+        <tr><td><code>some</code></td><td>boolean</td><td>Alguno cumple?</td></tr>
+        <tr><td><code>every</code></td><td>boolean</td><td>Todos cumplen?</td></tr>
+        <tr><td><code>reduce</code></td><td>Un solo valor</td><td>Acumular/reducir</td></tr>
+      </table>
+    </section>
+
+    <hr>
+
+    <!-- ==================== 06 CLASES ==================== -->
+    <section class="section" id="clases">
+      <div class="section-title">
+        <span class="badge">06</span>
+        <h2>Clases</h2>
+      </div>
+      <p class="section-desc">Las clases en JS son "azucar sintactico" sobre prototipos. Constructor, propiedades, herencia, metodos y metodos estaticos.</p>
+      <span class="file-tag">06-clases.js</span>
+
+      <div class="subsection">
+        <h3>Clase basica con constructor y metodos</h3>
+<pre><code class="language-javascript">class Persona {
+  // El constructor se ejecuta al hacer "new Persona(...)"
+  constructor(nombre, edad) {
+    this.nombre = nombre;
+    this.edad = edad;
+  }
+
+  // Metodo de instancia
+  presentarse() {
+    return `Hola, soy ${this.nombre} y tengo ${this.edad} anios.`;
+  }
+
+  esAdulto() {
+    return this.edad >= 18;
+  }
+
+  // Metodo estatico (se llama en la CLASE, no en la instancia)
+  static crearAnonimo() {
+    return new Persona("Anonimo", 0);
+  }
+}
+
+const ana = new Persona("Ana", 25);
+console.log(ana.presentarse());  // "Hola, soy Ana y tengo 25 anios."
+
+// Metodos estaticos: en la clase, NO en la instancia
+const anonimo = Persona.crearAnonimo();
+// ana.crearAnonimo(); // ERROR</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>Propiedades de clase</h3>
+<pre><code class="language-javascript">class Contador {
+  cuenta = 0;                    // propiedad con valor por defecto
+  static totalContadores = 0;    // propiedad estatica
+
+  constructor(nombre) {
+    this.nombre = nombre;
+    Contador.totalContadores++;
+  }
+
+  incrementar() { this.cuenta++; }
+  obtenerValor() { return `${this.nombre}: ${this.cuenta}`; }
+}
+
+const c1 = new Contador("Visitas");
+c1.incrementar();
+c1.incrementar();
+console.log(c1.obtenerValor());                       // "Visitas: 2"
+console.log(`Total: ${Contador.totalContadores}`);    // 1</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>Herencia con extends</h3>
+        <p class="explanation">Una clase puede <strong>extender</strong> otra, heredando propiedades y metodos. <code>super()</code> llama al constructor del padre y <strong>DEBE</strong> llamarse antes de usar <code>this</code>.</p>
+<pre><code class="language-javascript">class Animal {
+  constructor(nombre, sonido) {
+    this.nombre = nombre;
+    this.sonido = sonido;
+  }
+
+  hablar() {
+    return `${this.nombre} dice ${this.sonido}`;
+  }
+
+  describir() {
+    return `Soy un animal llamado ${this.nombre}`;
+  }
+}
+
+class Perro extends Animal {
+  constructor(nombre, raza) {
+    super(nombre, "Guau!");  // llama al constructor de Animal
+    this.raza = raza;
+  }
+
+  buscar(objeto) {
+    return `${this.nombre} busca ${objeto}`;
+  }
+
+  // Override: sobrescribir metodo del padre
+  describir() {
+    return `Soy un perro ${this.raza} llamado ${this.nombre}`;
+  }
+}
+
+const firulais = new Perro("Firulais", "Golden Retriever");
+console.log(firulais.hablar());    // "Firulais dice Guau!"  (heredado)
+console.log(firulais.describir()); // "Soy un perro Golden..." (sobrescrito)
+console.log(firulais.buscar("pelota")); // "Firulais busca pelota" (propio)
+
+console.log(firulais instanceof Perro);  // true
+console.log(firulais instanceof Animal); // true</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>Getters y Setters</h3>
+<pre><code class="language-javascript">class Producto {
+  constructor(nombre, precioBase) {
+    this.nombre = nombre;
+    this._precioBase = precioBase;
+  }
+
+  // Getter: se accede como propiedad (sin parentesis)
+  get precio() {
+    return `$${this._precioBase.toFixed(2)}`;
+  }
+
+  get precioConIva() {
+    return `$${(this._precioBase * 1.21).toFixed(2)}`;
+  }
+
+  // Setter: se asigna como propiedad
+  set precioBase(valor) {
+    if (valor &lt; 0) { console.log("No puede ser negativo"); return; }
+    this._precioBase = valor;
+  }
+}
+
+const laptop = new Producto("Laptop", 999.99);
+console.log(laptop.precio);       // "$999.99"
+console.log(laptop.precioConIva); // "$1209.99"
+laptop.precioBase = 899.99;       // usa el setter</code></pre>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- ==================== 07 MODULOS ==================== -->
+    <section class="section" id="modulos">
+      <div class="section-title">
+        <span class="badge">07</span>
+        <h2>Modulos: export e import</h2>
+      </div>
+      <p class="section-desc">Los modulos permiten dividir el codigo en archivos separados. Cada archivo es un modulo con su propio scope.</p>
+      <span class="file-tag">07-modulos/matematica.js</span>
+      <span class="file-tag">07-modulos/usuario.js</span>
+      <span class="file-tag">07-modulos/main.js</span>
+
+      <div class="warning">Para usar modulos en el navegador: <code>&lt;script type="module" src="main.js"&gt;&lt;/script&gt;</code>. En React Native / frameworks ya viene configurado.</div>
+
+      <div class="subsection">
+        <h3>Named exports (exportaciones con nombre)</h3>
+        <p class="explanation">Se importan usando <code>{ nombre }</code> en el archivo destino.</p>
+<pre><code class="language-javascript">// --- matematica.js ---
+export const PI = 3.14159;
+
+export function sumar(a, b) {
+  return a + b;
+}
+
+export function restar(a, b) {
+  return a - b;
+}
+
+export const multiplicar = (a, b) => a * b;
+
+// Tambien se pueden exportar al final
+function dividir(a, b) {
+  if (b === 0) throw new Error("No se puede dividir por cero");
+  return a / b;
+}
+
+export { dividir };</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>Default export</h3>
+        <p class="explanation">Solo puede haber <strong>UNO</strong> por archivo. Se importa <strong>SIN llaves</strong> y el nombre lo elegimos nosotros.</p>
+<pre><code class="language-javascript">// --- usuario.js ---
+export function validarEmail(email) {
+  return email.includes("@") && email.includes(".");
+}
+
+// Default export
+export default class Usuario {
+  constructor(nombre, email) {
+    this.nombre = nombre;
+    this.email = email;
+  }
+
+  presentarse() {
+    return `${this.nombre} (${this.email})`;
+  }
+}</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>Importar modulos</h3>
+<pre><code class="language-javascript">// --- main.js ---
+
+// Named imports (con llaves)
+import { sumar, restar, multiplicar, PI } from "./matematica.js";
+
+// Import con alias (renombrar)
+import { dividir as div } from "./matematica.js";
+
+// Importar todo como objeto
+import * as Mate from "./matematica.js";
+console.log(Mate.sumar(1, 1));
+
+// Default import (sin llaves) + named
+import Usuario, { validarEmail } from "./usuario.js";
+
+const user = new Usuario("Ana", "ana@mail.com");
+console.log(user.presentarse());          // "Ana (ana@mail.com)"
+console.log(validarEmail(user.email));    // true</code></pre>
+      </div>
+
+      <table>
+        <tr><th>Exportar</th><th>Importar</th></tr>
+        <tr><td><code>export const x = 1</code></td><td><code>import { x } from "./mod.js"</code></td></tr>
+        <tr><td><code>export function foo() {}</code></td><td><code>import { foo } from "./mod.js"</code></td></tr>
+        <tr><td><code>export default class Foo {}</code></td><td><code>import Foo from "./mod.js"</code></td></tr>
+        <tr><td><code>export { a, b }</code></td><td><code>import { a, b } from "./mod.js"</code></td></tr>
+        <tr><td><code>export { a as alias }</code></td><td><code>import { alias } from "./mod.js"</code></td></tr>
+        <tr><td>(todo)</td><td><code>import * as Mod from "./mod.js"</code></td></tr>
+      </table>
+
+      <div class="tip">Los modulos se ejecutan en modo estricto automaticamente. Cada modulo tiene su propio scope (no contamina el global). Los imports se elevan al tope del archivo.</div>
+    </section>
+
+    <hr>
+
+    <!-- ==================== 08 DESTRUCTURING ==================== -->
+    <section class="section" id="destructuring">
+      <div class="section-title">
+        <span class="badge">08</span>
+        <h2>Destructuring de Objetos y Arrays</h2>
+      </div>
+      <p class="section-desc">Permite "extraer" valores de objetos y arrays en variables individuales. <strong>ESENCIAL</strong> en React / React Native (props, state, hooks).</p>
+      <span class="file-tag">08-destructuring.js</span>
+
+      <div class="subsection">
+        <h3>Destructuring de Objetos</h3>
+<pre><code class="language-javascript">const usuario = {
+  nombre: "Ana",
+  edad: 25,
+  email: "ana@mail.com",
+  direccion: { ciudad: "Buenos Aires", pais: "Argentina" },
+};
+
+// Basico
+const { nombre, edad, email } = usuario;
+console.log(nombre, edad, email); // "Ana" 25 "ana@mail.com"
+
+// Renombrar variables (alias)
+const { nombre: nombreUsuario, edad: edadUsuario } = usuario;
+
+// Valores por defecto
+const { rol = "estudiante", activo = true } = usuario;
+console.log(rol, activo); // "estudiante" true
+
+// Destructuring anidado
+const { direccion: { ciudad, pais } } = usuario;
+console.log(ciudad); // "Buenos Aires"
+
+// Rest en objetos
+const { nombre: n, ...resto } = usuario;
+console.log(resto); // { edad: 25, email: "...", direccion: {...} }</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>Destructuring de Arrays</h3>
+<pre><code class="language-javascript">const colores = ["rojo", "verde", "azul", "amarillo", "negro"];
+
+// Basico
+const [primero, segundo, tercero] = colores;
+console.log(primero, segundo, tercero); // "rojo" "verde" "azul"
+
+// Saltar elementos
+const [, , tercer] = colores;
+console.log(tercer); // "azul"
+
+// Valor por defecto
+const [a, b, c, d, e, f = "blanco"] = colores;
+console.log(f); // "blanco"
+
+// Rest en arrays
+const [primerColor, ...otrosColores] = colores;
+console.log(otrosColores); // ["verde", "azul", "amarillo", "negro"]
+
+// Intercambiar variables (swap)
+let x = 1, y = 2;
+[x, y] = [y, x];
+console.log(x, y); // 2 1</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>Destructuring en funciones (patron React)</h3>
+<pre><code class="language-javascript">// En parametros de funcion
+function mostrarUsuario({ nombre, edad, rol = "usuario" }) {
+  console.log(`${nombre}, ${edad} anios, rol: ${rol}`);
+}
+mostrarUsuario(usuario);
+
+// Arrow function con destructuring
+const saludar = ({ nombre, edad }) => `Hola ${nombre}, tenes ${edad} anios`;
+
+// Retorno como array (similar a React hooks)
+function useState(valorInicial) {
+  let estado = valorInicial;
+  const setEstado = (nuevoValor) => { estado = nuevoValor; };
+  return [estado, setEstado];
+}
+
+const [count, setCount] = useState(0); // patron de React hooks</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>Ejemplo: destructuring de respuesta API</h3>
+<pre><code class="language-javascript">const apiResponse = {
+  data: {
+    users: [
+      { id: 1, name: "Ana" },
+      { id: 2, name: "Luis" },
+    ],
+    total: 2,
+  },
+  status: 200,
+};
+
+const {
+  data: { users, total },
+  status,
+} = apiResponse;
+
+console.log(`Status: ${status}, Total: ${total}`);
+console.log(users); // [{ id: 1, name: "Ana" }, ...]</code></pre>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- ==================== 09 PROMISES ==================== -->
+    <section class="section" id="promises">
+      <div class="section-title">
+        <span class="badge">09</span>
+        <h2>Promises (Promesas)</h2>
+      </div>
+      <p class="section-desc">Una Promise representa un valor que puede estar disponible ahora, en el futuro, o nunca. Base de la programacion asincrona moderna.</p>
+      <span class="file-tag">09-promises.js</span>
+
+      <table>
+        <tr><th>Estado</th><th>Significado</th></tr>
+        <tr><td><code>pending</code></td><td>En espera (estado inicial)</td></tr>
+        <tr><td><code>fulfilled</code></td><td>Cumplida (resolve)</td></tr>
+        <tr><td><code>rejected</code></td><td>Rechazada (reject)</td></tr>
+      </table>
+
+      <div class="subsection">
+        <h3>Crear y consumir una Promise</h3>
+<pre><code class="language-javascript">const promesa = new Promise((resolve, reject) => {
+  const exito = true;
+  setTimeout(() => {
+    if (exito) {
+      resolve("Operacion exitosa!");
+    } else {
+      reject("Algo salio mal");
+    }
+  }, 1000);
+});
+
+// Consumir con .then() y .catch()
+promesa
+  .then(resultado => console.log("OK:", resultado))
+  .catch(error => console.log("Error:", error))
+  .finally(() => console.log("Siempre se ejecuta"));</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>Ejemplo: simular llamada a API</h3>
+<pre><code class="language-javascript">function buscarUsuario(id) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      const usuarios = {
+        1: { id: 1, nombre: "Ana", email: "ana@mail.com" },
+        2: { id: 2, nombre: "Luis", email: "luis@mail.com" },
+      };
+      const usuario = usuarios[id];
+      if (usuario) resolve(usuario);
+      else reject(`Usuario ${id} no encontrado`);
+    }, 1500);
+  });
+}
+
+buscarUsuario(1)
+  .then(user => console.log("Encontrado:", user))
+  .catch(err => console.log("Error:", err));</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>Promise chaining (encadenar)</h3>
+<pre><code class="language-javascript">function obtenerPosts(userId) {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      resolve([
+        { id: 1, titulo: "Mi primer post", userId },
+        { id: 2, titulo: "Aprendiendo JS", userId },
+      ]);
+    }, 1000);
+  });
+}
+
+// Encadenar: buscar usuario -> obtener sus posts
+buscarUsuario(1)
+  .then(usuario => {
+    console.log(`Posts de ${usuario.nombre}:`);
+    return obtenerPosts(usuario.id);
+  })
+  .then(posts => {
+    posts.forEach(p => console.log(`  - ${p.titulo}`));
+  })
+  .catch(err => console.log("Error:", err));</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>async / await (ES2017)</h3>
+        <p class="explanation">Sintaxis mas limpia para trabajar con Promises. <code>await</code> solo se puede usar dentro de funciones <code>async</code>. Una funcion async siempre retorna una Promise.</p>
+<pre><code class="language-javascript">async function mostrarPerfil(id) {
+  try {
+    const usuario = await buscarUsuario(id);
+    const posts = await obtenerPosts(usuario.id);
+
+    console.log(`--- Perfil de ${usuario.nombre} ---`);
+    console.log(`Email: ${usuario.email}`);
+    console.log(`Posts: ${posts.length}`);
+    posts.forEach(p => console.log(`  - ${p.titulo}`));
+  } catch (error) {
+    console.log("Error:", error);
+  } finally {
+    console.log("--- Fin del perfil ---");
+  }
+}
+
+mostrarPerfil(1);</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>Promise.all, allSettled y race</h3>
+<pre><code class="language-javascript">// Promise.all - espera a TODAS. Si una falla, todas fallan.
+async function cargarDashboard() {
+  const [user1, user2] = await Promise.all([
+    buscarUsuario(1),
+    buscarUsuario(2),
+  ]);
+  console.log(user1.nombre, user2.nombre);
+}
+
+// Promise.allSettled - todas, sin importar si fallan
+const resultados = await Promise.allSettled([
+  buscarUsuario(1),
+  buscarUsuario(99), // falla
+  buscarUsuario(2),
+]);
+resultados.forEach(r => {
+  if (r.status === "fulfilled") console.log("OK:", r.value.nombre);
+  else console.log("ERROR:", r.reason);
+});
+
+// Promise.race - la primera que termine gana
+const ganadora = await Promise.race([
+  new Promise(resolve => setTimeout(() => resolve("Lenta"), 3000)),
+  new Promise(resolve => setTimeout(() => resolve("Rapida"), 500)),
+]);
+console.log(ganadora); // "Rapida"</code></pre>
+      </div>
+
+      <table>
+        <tr><th>Sintaxis</th><th>Uso</th></tr>
+        <tr><td><code>.then()</code></td><td>Cuando se resuelve</td></tr>
+        <tr><td><code>.catch()</code></td><td>Cuando falla</td></tr>
+        <tr><td><code>.finally()</code></td><td>Siempre se ejecuta</td></tr>
+        <tr><td><code>async/await</code></td><td>Sintaxis mas limpia</td></tr>
+        <tr><td><code>try/catch</code></td><td>Manejo de errores con await</td></tr>
+        <tr><td><code>Promise.all</code></td><td>Todas en paralelo (falla si una falla)</td></tr>
+        <tr><td><code>Promise.allSettled</code></td><td>Todas, sin importar resultado</td></tr>
+        <tr><td><code>Promise.race</code></td><td>La primera que termine</td></tr>
+      </table>
+    </section>
+
+    <hr>
+
+    <!-- ==================== 10 AJAX FETCH ==================== -->
+    <section class="section" id="ajax-fetch">
+      <div class="section-title">
+        <span class="badge">10</span>
+        <h2>AJAX, Fetch y API REST</h2>
+      </div>
+      <span class="file-tag">10-ajax-fetch-api.js</span>
+
+      <div class="subsection">
+        <h3>Que es AJAX?</h3>
+        <p class="explanation"><strong>AJAX</strong> = Asynchronous JavaScript And XML. Es un <strong>concepto</strong> (no una tecnologia) que permite hacer peticiones HTTP al servidor SIN recargar la pagina. Hoy usamos <code>fetch()</code> que es moderno y basado en Promises.</p>
+      </div>
+
+      <div class="subsection">
+        <h3>Que es una API REST?</h3>
+        <p class="explanation"><strong>REST</strong> = Representational State Transfer. Es un estilo de arquitectura para disenar APIs web. Usa los metodos HTTP para operar sobre "recursos":</p>
+        <table>
+          <tr><th>Metodo</th><th>Accion</th><th>Ejemplo endpoint</th></tr>
+          <tr><td><code>GET</code></td><td>Obtener datos (leer)</td><td><code>GET /api/users</code></td></tr>
+          <tr><td><code>POST</code></td><td>Crear datos</td><td><code>POST /api/users</code></td></tr>
+          <tr><td><code>PUT</code></td><td>Actualizar (reemplazo completo)</td><td><code>PUT /api/users/1</code></td></tr>
+          <tr><td><code>PATCH</code></td><td>Actualizar parcial</td><td><code>PATCH /api/users/1</code></td></tr>
+          <tr><td><code>DELETE</code></td><td>Eliminar datos</td><td><code>DELETE /api/users/1</code></td></tr>
+        </table>
+      </div>
+
+      <div class="subsection">
+        <h3>GET: Obtener datos</h3>
+<pre><code class="language-javascript">const API_URL = "https://jsonplaceholder.typicode.com";
+
+async function obtenerUsuarios() {
+  try {
+    const response = await fetch(`${API_URL}/users`);
+
+    if (!response.ok) {
+      throw new Error(`HTTP Error: ${response.status}`);
+    }
+
+    const usuarios = await response.json();
+
+    console.log(`Se encontraron ${usuarios.length} usuarios`);
+    usuarios.slice(0, 3).forEach(u => {
+      console.log(`  - ${u.name} (${u.email})`);
+    });
+  } catch (error) {
+    console.error("Error:", error.message);
+  }
+}</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>POST: Crear datos</h3>
+<pre><code class="language-javascript">async function crearPost(titulo, cuerpo, userId) {
+  try {
+    const response = await fetch(`${API_URL}/posts`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        title: titulo,
+        body: cuerpo,
+        userId: userId,
+      }),
+    });
+
+    if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
+
+    const nuevoPost = await response.json();
+    console.log("Post creado:", nuevoPost);
+  } catch (error) {
+    console.error("Error:", error.message);
+  }
+}</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>PUT / PATCH: Actualizar datos</h3>
+<pre><code class="language-javascript">// PUT: reemplazo completo
+async function actualizarPost(id, datos) {
+  const response = await fetch(`${API_URL}/posts/${id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(datos),
+  });
+  const actualizado = await response.json();
+  console.log("Actualizado:", actualizado);
+}
+
+// PATCH: actualizacion parcial
+async function actualizarTitulo(id, nuevoTitulo) {
+  const response = await fetch(`${API_URL}/posts/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ title: nuevoTitulo }),
+  });
+  const resultado = await response.json();
+  console.log("Titulo:", resultado.title);
+}</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>DELETE: Eliminar datos</h3>
+<pre><code class="language-javascript">async function eliminarPost(id) {
+  const response = await fetch(`${API_URL}/posts/${id}`, {
+    method: "DELETE",
+  });
+
+  if (response.ok) {
+    console.log(`Post ${id} eliminado (status: ${response.status})`);
+  }
+}</code></pre>
+      </div>
+
+      <div class="subsection">
+        <h3>Peticiones en paralelo</h3>
+<pre><code class="language-javascript">async function cargarDatos() {
+  const [usersRes, postsRes] = await Promise.all([
+    fetch(`${API_URL}/users`),
+    fetch(`${API_URL}/posts`),
+  ]);
+
+  const [users, posts] = await Promise.all([
+    usersRes.json(),
+    postsRes.json(),
+  ]);
+
+  // Combinar datos: posts con nombre del autor
+  const postsConAutor = posts.slice(0, 3).map(post => {
+    const autor = users.find(u => u.id === post.userId);
+    return { titulo: post.title, autor: autor?.name || "Desconocido" };
+  });
+
+  postsConAutor.forEach(p => console.log(`"${p.titulo}" - por ${p.autor}`));
+}</code></pre>
+      </div>
+
+      <div class="warning"><code>fetch()</code> solo rechaza la Promise por errores de RED (sin conexion). Un status 404 o 500 <strong>NO lanza error</strong>. Por eso siempre hay que verificar <code>response.ok</code>.</div>
+
+      <div class="subsection">
+        <h3>Query Parameters</h3>
+<pre><code class="language-javascript">// Como string en la URL
+const response = await fetch(`${API_URL}/posts?userId=1`);
+
+// Con URLSearchParams (mas limpio)
+const params = new URLSearchParams({ userId: 1, _limit: 3 });
+const response2 = await fetch(`${API_URL}/posts?${params}`);</code></pre>
+      </div>
+
+      <table>
+        <tr><th>Concepto</th><th>Descripcion</th></tr>
+        <tr><td><code>fetch(url)</code></td><td>Retorna <code>Promise&lt;Response&gt;</code></td></tr>
+        <tr><td><code>response.json()</code></td><td>Parsea body como JSON (retorna Promise)</td></tr>
+        <tr><td><code>response.ok</code></td><td><code>true</code> si status 200-299</td></tr>
+        <tr><td><code>response.status</code></td><td>Codigo HTTP (200, 404, 500...)</td></tr>
+        <tr><td><code>headers</code></td><td><code>{ "Content-Type": "application/json" }</code></td></tr>
+        <tr><td><code>body</code></td><td><code>JSON.stringify(datos)</code></td></tr>
+      </table>
+    </section>
+
+  </div>
+
+  <!-- ============ SCRIPTS ============ -->
+  <script>
+    // Syntax highlighting
+    hljs.highlightAll();
+
+    // Active nav on scroll
+    const sections = document.querySelectorAll('.section');
+    const navLinks = document.querySelectorAll('.sidebar a');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => link.classList.remove('active'));
+          const activeLink = document.querySelector(`.sidebar a[href="#${entry.target.id}"]`);
+          if (activeLink) activeLink.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+
+    sections.forEach(section => observer.observe(section));
+  </script>
+
+</body>
+</html>
